@@ -29,20 +29,19 @@ Company code is private; happy to walk through the architecture.
 
 - **Incite** (by SKomp Studio): a white-label, multi-tenant booking-and-payments platform I built solo. Its launch tenant, Solstice Pilates, runs its entire business on it, with **$100K+ CAD** processed to date. Money paths are idempotent and tenant-isolated, and the repo is branch-protected by 8 required CI checks, including Playwright suites, migration checks and Gitleaks secret scanning. Live at [skomp.studio](https://skomp.studio).
 - **Applify AI**: a resume-tailoring SaaS on a durable Inngest and OpenAI pipeline with schema-validated output, a self-correcting page-fit loop, and Stripe billing with idempotent webhooks. Live at [applify-ai.com](https://applify-ai.com).
-- **Personal Agentic OS**: a self-hosted multi-agent platform. 60+ scheduled automations and sandboxed, email-triggered workers behind fail-closed security gates, an autonomous overnight build-and-verify pipeline, and a local RAG stack on my own GPU (diagram below).
+- **Personal Agentic OS**: a self-hosted multi-agent platform. 60+ scheduled automations and sandboxed, email-triggered workers behind fail-closed security gates, an autonomous overnight build-and-verify pipeline, and a local RAG stack on my own GPU.
+  <details><summary>System map</summary>
+
+  ![Personal Agentic OS system map](assets/agentic-os-system-map.png)
+
+  </details>
 - **suleyman.io**: my site built as a product, with an in-browser terminal REPL, live Spotify and GitHub integrations, and a database-backed, versioned-LaTeX resume pipeline.
-
-### Personal Agentic OS
-
-![Personal Agentic OS system map](assets/agentic-os-system-map.png)
 
 ### Selected work
 
 - **[Zakat-Eligibility Triage](https://github.com/kianis4/zakat-eligibility-triage)**: an eligibility-triage agent for crowdfunding campaigns, scored by its own harness. 18 hand-labelled campaigns, an LLM judge blind to the labels, and a human call recorded on every case, so no verdict ships unreviewed. 97.2% category agreement and 83.3% escalation agreement, behind 442 unit tests. [Live demo](https://zakat-eligibility-triage.vercel.app).
-- **[deterrust](https://github.com/kianis4/deterrust)**: a from-scratch Raft KV store in Rust, plus a deterministic simulation harness that hunts its own consensus bugs and replays them from a single 64-bit seed.
 - **[Mike Ross AI](https://github.com/kianis4/Delta-Hacks-12)**: an agentic RAG assistant for Canadian law with schema-enforced, quote-grounded citations. Built at DeltaHacks 12. Demo at [mike-ross.ca](https://www.mike-ross.ca/).
 - **[load-balancer](https://github.com/kianis4/load-balancer)**: a multi-strategy TCP load balancer in Python with round-robin and least-connections routing, active health checks, and automatic failover.
-- **[kiani-arduino-pi-project](https://github.com/kianis4/kiani-arduino-pi-project)**: a 3D-printed, cable-driven robotic hand that mirrors real gestures in real time using computer vision (MediaPipe, Raspberry Pi 5, Arduino Mega).
 
 ### Tech I work with
 
