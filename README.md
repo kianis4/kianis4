@@ -25,16 +25,28 @@ Forward-deployed with LaunchGood's business teams since October 2026, deciding w
 
 Company code is private; happy to walk through the architecture.
 
+<img src="assets/ship-agent.svg" alt="How I ship an agent to production: a user message is routed by intent and model tier to an agent turn that reasons and acts with tools, including hybrid retrieval, with a fallback cascade to a stronger model. The turn ends in an answer, a route to a person, a ticket, or a change request handled by a write path in code with human approval for sensitive actions. Every change passes an eval-gated release, and observed live traffic feeds error analysis and new eval cases back into the eval run." width="100%">
+
+<details><summary>References for the diagram</summary>
+
+1. Erik S. and Barry Zhang (2024). [Building effective agents](https://www.anthropic.com/research/building-effective-agents). Anthropic Research.
+2. Chen, L. et al. (2023). [FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance](https://arxiv.org/abs/2305.05176). arXiv:2305.05176 (preprint).
+3. Yao, S. et al. (2022). [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629). arXiv:2210.03629 (ICLR camera-ready version).
+4. Model Context Protocol (2026). [Specification, version 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28). modelcontextprotocol.io.
+5. Cormack, G. V. et al. (2009). [Reciprocal rank fusion outperforms Condorcet and individual rank learning methods](https://dl.acm.org/doi/10.1145/1571941.1572114). SIGIR 2009.
+6. Nogueira, R. and Cho, K. (2019). [Passage Re-ranking with BERT](https://arxiv.org/abs/1901.04085). arXiv:1901.04085 (preprint).
+7. OWASP Gen AI Security Project (2025). [LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/). OWASP Top 10 for LLM Applications.
+8. Zheng, L. et al. (2023). [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685). NeurIPS 2023 Datasets and Benchmarks.
+9. Shankar, S. et al. (2024). [Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences](https://arxiv.org/abs/2404.12272). UIST 2024.
+10. OpenTelemetry (n.d.). [Generative AI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai). GitHub.
+
+</details>
+
 ### Also building
 
 - **Incite** (by SKomp Studio): a white-label, multi-tenant booking-and-payments platform I built solo. Its launch tenant, Solstice Pilates, runs its entire business on it, with **$100K+ CAD** processed to date. Money paths are idempotent and tenant-isolated, and the repo is branch-protected by 8 required CI checks, including Playwright suites, migration checks and Gitleaks secret scanning. Live at [skomp.studio](https://skomp.studio).
 - **Applify AI**: a resume-tailoring SaaS. Generation runs on a durable Inngest and OpenAI pipeline with schema-validated output and a self-correcting page-fit loop; billing is Stripe with idempotent webhooks. Live at [applify-ai.com](https://applify-ai.com).
 - **Personal Agentic OS**: a self-hosted multi-agent platform with 60+ scheduled automations. Email-triggered workers run sandboxed behind fail-closed security gates. An overnight pipeline builds and verifies on its own, and a local RAG stack runs on my own GPU.
-  <details><summary>System map</summary>
-
-  ![Personal Agentic OS system map](assets/agentic-os-system-map.png)
-
-  </details>
 - **suleyman.io**: my site. It has an in-browser terminal REPL and live Spotify and GitHub integrations, and the resume is generated from a database through versioned LaTeX.
 
 ### Selected work
