@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="730" viewBox="0 0 1100 730" role="img" aria-labelledby="t d">
+  <title id="t">How I ship an agent to production</title>
+  <desc id="d">A user message is routed by intent and model tier to an agent turn that reasons and acts with tools, including hybrid retrieval. Low-scoring answers or provider failures fall back to a stronger model. The turn ends in an answer, a route to a person, a ticket, or a change request handled by a write path in code with human approval for sensitive actions. Every change passes an eval-gated release, and observed live traffic feeds error analysis and new eval cases back into the eval run.</desc>
+  <defs>
+    <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5BC8FF"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#E8B84B"/>
+    </marker>
+    <style>
+      text { font-family: 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace; }
+      .h { fill: #E6EDF3; font-size: 14px; font-weight: 600; }
+      .h2 { fill: #E6EDF3; font-size: 13px; font-weight: 600; }
+      .s { fill: #8B98A5; font-size: 12px; }
+      .b { fill: #E6EDF3; font-size: 12px; }
+      .t { fill: #8B98A5; font-size: 10.5px; }
+      .c { fill: #5BC8FF; font-size: 10px; fill-opacity: 0.85; }
+      .cg { fill: #E8B84B; font-size: 10px; fill-opacity: 0.9; }
+      .lbl { fill: #8B98A5; font-size: 11px; letter-spacing: 1.5px; }
+      .box { fill: #0D1218; stroke: #5BC8FF; stroke-opacity: 0.75; stroke-width: 1.25; }
+      .tool { fill: #101820; stroke: #5BC8FF; stroke-opacity: 0.45; stroke-width: 1; stroke-dasharray: 3 3; }
+      .gbox { fill: #0D1218; stroke: #E8B84B; stroke-opacity: 0.8; stroke-width: 1.25; }
+      .tag { fill: #1A1710; stroke: #E8B84B; stroke-opacity: 0.6; stroke-width: 1; }
+      .panel { fill: #0A0D12; stroke: #8B98A5; stroke-opacity: 0.3; stroke-width: 1; }
+      .ln { fill: none; stroke: #5BC8FF; stroke-width: 1.5; }
+      .lnd { fill: none; stroke: #5BC8FF; stroke-width: 1.5; stroke-dasharray: 4 3; }
+      .lg { fill: none; stroke: #E8B84B; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+
+  <!-- ink background, so the image looks the same on light and dark themes -->
+  <rect x="0" y="0" width="1100" height="730" rx="14" fill="#06080B"/>
+
+  <text x="32" y="44" fill="#E6EDF3" font-size="18" font-weight="600">How I ship an agent to production</text>
+  <rect x="32" y="54" width="48" height="2" fill="#5BC8FF"/>
+
+  <!-- ================= production lane ================= -->
+  <rect class="panel" x="24" y="72" width="1052" height="324" rx="10"/>
+  <text class="lbl" x="40" y="94">IN PRODUCTION</text>
+
+  <!-- user message -->
+  <rect class="box" x="44" y="168" width="176" height="64" rx="6"/>
+  <text class="h" x="132" y="195" text-anchor="middle">User message</text>
+  <text class="s" x="132" y="215" text-anchor="middle">a partner on WhatsApp</text>
+  <path class="ln" d="M220 200 H244" marker-end="url(#ac)"/>
+
+  <!-- router -->
+  <rect class="box" x="246" y="168" width="166" height="64" rx="6"/>
+  <text class="c" x="404" y="181" text-anchor="end">[1]</text>
+  <text class="h" x="329" y="195" text-anchor="middle">Router</text>
+  <text class="s" x="329" y="215" text-anchor="middle">intent + model tier</text>
+  <path class="ln" d="M412 200 H434" marker-end="url(#ac)"/>
+
+  <!-- agent turn -->
+  <rect class="box" x="436" y="104" width="290" height="188" rx="6"/>
+  <text class="c" x="718" y="117" text-anchor="end">[3][4]</text>
+  <text class="h" x="581" y="130" text-anchor="middle">Agent turn</text>
+  <text class="s" x="581" y="150" text-anchor="middle">reason + act loop with tools</text>
+  <text class="s" x="581" y="167" text-anchor="middle">(tools served over MCP)</text>
+  <rect class="tool" x="452" y="184" width="258" height="92" rx="5"/>
+  <text class="t" x="462" y="199">TOOL</text>
+  <text class="c" x="702" y="197" text-anchor="end">[5][6]</text>
+  <text class="h2" x="581" y="218" text-anchor="middle">Hybrid retrieval</text>
+  <text class="s" x="581" y="238" text-anchor="middle">embeddings + full-text,</text>
+  <text class="s" x="581" y="255" text-anchor="middle">fused (RRF), reranked</text>
+
+  <!-- fallback cascade loop -->
+  <path class="lnd" d="M636 292 V318" marker-end="url(#ac)"/>
+  <path class="lnd" d="M480 318 V295" marker-end="url(#ac)"/>
+  <rect class="box" x="436" y="320" width="234" height="62" rx="6"/>
+  <text class="c" x="662" y="333" text-anchor="end">[2]</text>
+  <text class="h2" x="553" y="342" text-anchor="middle">Fallback cascade</text>
+  <text class="s" x="553" y="360" text-anchor="middle">low score or provider error:</text>
+  <text class="s" x="553" y="375" text-anchor="middle">retry on a stronger model</text>
+
+  <!-- outcomes -->
+  <path class="ln" d="M726 189 H748 M748 121 V247"/>
+  <path class="ln" d="M748 121 H768" marker-end="url(#ac)"/>
+  <path class="ln" d="M748 163 H768" marker-end="url(#ac)"/>
+  <path class="ln" d="M748 205 H768" marker-end="url(#ac)"/>
+  <path class="ln" d="M748 247 H768" marker-end="url(#ac)"/>
+
+  <rect class="box" x="770" y="104" width="230" height="34" rx="6"/>
+  <text class="h" x="885" y="126" text-anchor="middle">Answer</text>
+  <rect class="box" x="770" y="146" width="230" height="34" rx="6"/>
+  <text class="h" x="885" y="168" text-anchor="middle">Route to a person</text>
+  <rect class="box" x="770" y="188" width="230" height="34" rx="6"/>
+  <text class="h" x="885" y="210" text-anchor="middle">File a ticket</text>
+  <rect class="box" x="770" y="230" width="230" height="34" rx="6"/>
+  <text class="h" x="885" y="252" text-anchor="middle">Change request</text>
+
+  <!-- write path -->
+  <path class="ln" d="M885 264 V286" marker-end="url(#ac)"/>
+  <rect class="box" x="748" y="288" width="312" height="94" rx="6"/>
+  <text class="c" x="1052" y="301" text-anchor="end">[1][7]</text>
+  <text class="h" x="904" y="310" text-anchor="middle">Write path in code</text>
+  <text class="s" x="904" y="330" text-anchor="middle">preview → confirm → write → read back</text>
+  <rect class="tag" x="782" y="344" width="244" height="24" rx="12"/>
+  <text class="cg" x="904" y="360" text-anchor="middle" style="font-size:10.5px">human approval for sensitive actions</text>
+
+  <!-- ================= release gate ================= -->
+  <rect class="panel" x="24" y="420" width="724" height="142" rx="10"/>
+  <text class="lbl" x="40" y="442">RELEASE GATE</text>
+
+  <rect class="gbox" x="40" y="456" width="228" height="72" rx="6"/>
+  <text class="b" x="154" y="487" text-anchor="middle">Any model, prompt,</text>
+  <text class="b" x="154" y="505" text-anchor="middle">routing or knowledge change</text>
+  <path class="ln" d="M268 492 H290" marker-end="url(#ac)"/>
+
+  <rect class="gbox" x="292" y="456" width="212" height="72" rx="6"/>
+  <text class="cg" x="496" y="469" text-anchor="end">[8][9]</text>
+  <text class="b" x="398" y="486" text-anchor="middle">Eval run on</text>
+  <text class="b" x="398" y="502" text-anchor="middle">labelled cases + LLM judge</text>
+  <text class="b" x="398" y="518" text-anchor="middle">calibrated to human labels</text>
+  <path class="ln" d="M504 492 H526" marker-end="url(#ac)"/>
+
+  <rect class="gbox" x="528" y="456" width="96" height="72" rx="6"/>
+  <text class="h" x="576" y="497" text-anchor="middle">CI passes</text>
+  <path class="ln" d="M624 492 H646" marker-end="url(#ac)"/>
+
+  <rect class="gbox" x="648" y="456" width="84" height="72" rx="6"/>
+  <text class="h" x="690" y="497" text-anchor="middle">Deploy</text>
+
+  <text class="t" x="732" y="550" text-anchor="end">major builds replayed on real traffic</text>
+
+  <!-- deploy ships into production -->
+  <path class="ln" d="M690 456 V399" marker-end="url(#ac)"/>
+
+  <!-- ================= observe ================= -->
+  <path class="ln" d="M924 396 V417" marker-end="url(#ac)"/>
+  <rect class="box" x="772" y="420" width="304" height="142" rx="6"/>
+  <text class="c" x="1068" y="433" text-anchor="end">[10]</text>
+  <text class="h" x="788" y="444">Observe</text>
+  <text class="b" x="788" y="468">Traces (OpenTelemetry</text>
+  <text class="b" x="788" y="484">GenAI conventions)</text>
+  <text class="t" x="1060" y="484" text-anchor="end">Langfuse</text>
+  <text class="b" x="788" y="512">Outcome events</text>
+  <text class="t" x="1060" y="512" text-anchor="end">PostHog</text>
+  <text class="b" x="788" y="540">Monitors</text>
+  <text class="t" x="1060" y="540" text-anchor="end">Datadog</text>
+
+  <!-- ================= feedback loop ================= -->
+  <path class="lg" d="M924 562 V630 H763" marker-end="url(#ag)"/>
+  <rect class="gbox" x="560" y="602" width="200" height="56" rx="6"/>
+  <text class="cg" x="752" y="615" text-anchor="end">[9]</text>
+  <text class="b" x="660" y="626" text-anchor="middle">Error analysis</text>
+  <text class="b" x="660" y="644" text-anchor="middle">on live requests</text>
+
+  <path class="lg" d="M560 630 H481" marker-end="url(#ag)"/>
+  <rect class="gbox" x="318" y="602" width="160" height="56" rx="6"/>
+  <text class="h" x="398" y="635" text-anchor="middle">New eval cases</text>
+
+  <path class="lg" d="M398 602 V531" marker-end="url(#ag)"/>
+
+  <text class="s" x="32" y="704">Guardrails live in code, outside the prompt. References in README.</text>
+</svg>
